@@ -4,10 +4,16 @@
 Pure Pillow, no network, no clock, no randomness: running this file always
 produces the same entry.png bytes. Every story on the page was checked
 against its named source as happening on, or first reported on, Friday
-27 November 2026 in some time zone. Big stories from earlier days are not
-dressed up as today's: they sit in the DATE CHECK panel with their real
-dates. The program that ships (main.ts) only copies the finished image;
-this file is the press that printed it.
+27 November 2026 in some time zone, and re-verified on the morning of the
+27th: the Mecca talks and the NRF figures against Reuters, the Okinawa
+rainband against JMA reports (79.5 mm in one hour at Higashi), the MIKTA
+opening against the Australian Parliament notice, the chess rest day and
+the Qatar GP timetable against their schedules. Big stories from earlier
+days are not dressed up as today's: they sit in the DATE CHECK panel with
+their real dates. The semi-final that was played on Thursday (Sri Lanka A
+beat India A) is in DATE CHECK; today's semi is Pakistan Shaheens against
+Bangladesh A. The program that ships (main.ts) only copies the finished
+image; this file is the press that printed it.
 """
 
 from PIL import Image, ImageDraw, ImageFont
@@ -157,31 +163,31 @@ ITEMS = [
      "Speakers of Mexico, Indonesia, Korea and Türkiye join the hosts.",
      "AUSTRALIAN PARLIAMENT"),
     (5, "AFRICA", BROWN, "Youth Connekt Africa Summit closes in Kigali",
-     "Final day of the AU-backed summit (25–27 Nov), hosted by Kagame.",
+     "Final day of the AU-backed summit (25–27 Nov), opened by Kagame.",
      "YOUTH CONNEKT AFRICA"),
     (6, "EUROPE", PURPLE, "'No 10 cut corners' on Mandelson vetting",
      "Its lead story: fast-tracked vetting of Mandelson's business links.",
      "THE i PAPER"),
     (7, "ASIA-PACIFIC", TEAL, "Fire-ant control order takes effect at Auburn",
-     "Soil and mulch movement curbs start Friday at the 2nd nest (21 Nov).",
+     "Soil and mulch curbs start Friday at the Auburn nest.",
      "NSW DPIRD"),
     (8, "ASIA-PACIFIC", TEAL, "Flinders Island bushfire still out of control",
-     "14,700 ha burned, over 10% of the island; six homes lost or damaged.",
+     "about 14,000 ha burned; up to six homes damaged or destroyed.",
      "ABC / TAS FIRE SERVICE"),
-    (9, "ASIA", ORANGE, "India: PMLA ruling; special sitting called",
-     "A PMLA bench needs a judicial member; special sitting from 30 Nov.",
-     "THE HINDU"),
+    (9, "ASIA", ORANGE, "India: top court rules on PMLA bench",
+     "Supreme Court: attachment bench must include a judicial member.",
+     "BAR & BENCH"),
     (10, "BUSINESS", GREEN, "JERA in talks with Anthropic, Meta on data centres",
      "Data centres beside Tokyo-area power plants for US tech giants.",
      "NIKKEI VIA REUTERS"),
     (11, "SPORT", RED, "Qatar GP weekend opens with Friday practice",
-     "Round 22 of 23: FP1 16:30, FP2 20:00 local; race Sunday night.",
+     "Penultimate round: FP1 16:30, FP2 20:00 local; race Sunday night.",
      "FORMULA 1"),
     (12, "SPORT", RED, "World chess title match pauses for a rest day",
      "Level 1.5–1.5 after three draws; Game 4 Saturday, Gukesh White.",
      "FIDE REPORTS"),
-    (13, "SPORT", RED, "India A face Sri Lanka A in Rising Stars semi",
-     "Men's Asia Cup Rising Stars reaches the semi-finals in Doha today.",
+    (13, "SPORT", RED, "Pakistan Shaheens meet Bangladesh A in Rising Stars semi",
+     "Second semi in Doha today; winners meet Sri Lanka A on Sunday.",
      "TOURNAMENT REPORTS"),
 ]
 
@@ -306,9 +312,20 @@ DOTS = {1: (73.1, 33.7), 2: (-77.0, 38.9), 3: (128.2, 26.3),
         7: (151.2, -33.9), 8: (148.0, -40.0), 9: (77.2, 28.6),
         10: (139.7, 35.7), 11: (51.5, 25.5), 12: (6.1, 46.2),
         13: (51.6, 25.3)}
-DOT_NUDGE = {13: (11, 8),   # Doha sits a few px from Lusail on a small map
+# On this small map several cities project onto nearly the same pixel:
+# Islamabad/New Delhi, Canberra/Sydney/Flinders Island, Tokyo/Okinawa and
+# Lusail/Doha would otherwise print as one merged blob. Each nudge moves a
+# dot far enough that every numbered circle reads on its own.
+DOT_NUDGE = {1: (-10, -9),  # Islamabad, away from New Delhi
+             4: (-13, 7),   # Canberra, away from Sydney
              6: (-8, -8),   # London and Geneva would otherwise merge
-             12: (7, 6)}
+             7: (11, -8),   # Sydney, away from Canberra
+             8: (12, 10),   # Flinders Island, away from Canberra
+             9: (10, 9),    # New Delhi, away from Islamabad
+             10: (9, -7),   # Tokyo, away from Okinawa
+             11: (-11, -9),  # Lusail, away from Doha
+             12: (7, 6),    # Geneva, away from London
+             13: (12, 9)}   # Doha, away from Lusail
 
 for num, (lon, lat) in DOTS.items():
     cx, cy = proj(lon, lat)
@@ -340,7 +357,7 @@ CHECKS = [
     ("N. Korea halts missile shipments to Russia — Kyiv", "THU 26 NOV"),
     ("Russian strike hits two grain ships near Odesa", "THU 26 NOV"),
     ("Peach leak: 9.44M records via a contractor", "THU 26 NOV"),
-    ("Study: rivers fell 5.7% in hottest 2023–24", "THU 26 NOV"),
+    ("Sri Lanka A beat India A in Rising Stars semi", "THU 26 NOV"),
     ("Ramaphosa court reprieve in 'sofa cash' case", "WED 25 NOV"),
 ]
 
@@ -352,8 +369,8 @@ for text, when in CHECKS:
     cy += 13
 
 # ----------------------------------------------------------------- footer
-centred(918, "ALSO TODAY — Apple Shopping Event runs 27–30 Nov · F1 qualifying "
-             "Saturday · Ecuador local elections Sunday · Cyber Monday 30 Nov",
+centred(918, "ALSO TODAY — F1 qualifying Saturday · Rising Stars final Sunday · "
+             "Mecca talks continue Saturday · Cyber Monday 30 Nov",
         font(SANS, 12), BODY)
 rule(946)
 centred(956, "Every front-page story names its source; older stories are never "
